@@ -1,9 +1,8 @@
 {
   "$schema": "https://context7.com/schema/context7.json",
-  "url": "https://context7.com/ysskrishna/ai-agent-skills",
-  "public_key": "pk_VesXVq9WjBT8ecKU9XIZz",
-  "projectTitle": "AI Agent Skills (Thinking Methods)",
-  "description": "Collection of 17 structured-thinking agent skills (SKILL.md) for Claude Code, Cursor, Codex, Gemini CLI and other agents: five whys, first principles, systems thinking, pre-mortem, SWOT, trade-off analysis, six thinking hats and more, with install guides per agent.",
+  "url": "https://context7.com/Otmanesabiri/ai-agent-skills",
+  "projectTitle": "AI Agent Skills (Thinking Methods) — Otmane Sabiri",
+  "description": "Collection of 19 structured-thinking agent skills (SKILL.md) for Claude Code, Cursor, Codex, Gemini CLI and other agents: five whys, first principles, systems thinking, second-order thinking, probabilistic thinking, pre-mortem, SWOT, trade-off analysis, six thinking hats and more, with install guides per agent.",
   "excludeFolders": [
     "archive",
     "archived",
@@ -28,7 +27,7 @@
     "AGENTS.md"
   ],
   "rules": [
-    "Install every skill with npx skills add ysskrishna/ai-agent-skills, or one skill with --skill <name>; skill names match the folders under skills/.",
+    "Install every skill with npx skills add Otmanesabiri/ai-agent-skills, or one skill with --skill <name>; skill names match the folders under skills/.",
     "Start with the thinking-method-selector skill when it is unclear which method fits a problem."
   ]
 }

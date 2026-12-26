@@ -1,11 +1,11 @@
 ---
 name: lateral-thinking
 description: >
-  Use for lateral thinking, or when ideas feel stuck or incremental: "we've tried everything", "need a surprising angle", "break the pattern", "give me a wild idea that could work". Uses provocations and reframes. Skip for rule lookups or strict logical proofs.
+  Use for lateral thinking when ideas feel stuck or incremental: "we've tried everything", "need a surprising angle", "break the pattern", "give me a wild idea". Uses provocations and reframes. Skip for rule lookups.
 license: MIT
 metadata:
-  author: ysskrishna
-  version: "2026.11.15"
+  author: Otmane Sabiri
+  version: "2026.12.25"
 ---
 
 # Lateral Thinking

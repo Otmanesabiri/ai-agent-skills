@@ -1,11 +1,11 @@
 ---
 name: thinking-method-selector
 description: >
-  Use when the user describes a problem, decision or stuck situation but names no method: "how should I approach this?", "help me think this through", "we can't decide", "where do I start?". Picks the best-fit thinking method and runs it. Skip for plain execution tasks or when a method is named.
+  Use when the user describes a problem, decision or stuck situation without naming a method: "how should I approach this?", "help me think this through", "where do I start?". Picks and runs the best-fit method. Skip when a method is named.
 license: MIT
 metadata:
-  author: ysskrishna
-  version: "2026.11.15"
+  author: Otmane Sabiri
+  version: "2026.12.25"
 ---
 
 # Thinking Method Selector
@@ -39,6 +39,8 @@ Skip: execution tasks (write, fix, build), plain factual questions, or any reque
 | Test whether a claim or plan holds up | `critical-thinking` | Assumptions, evidence, logic gaps |
 | Explain a number or break a question into drivers | `analytical-thinking` | Tree, hypotheses, evidence |
 | Get a rough number fast | `fermi-estimation` | Factors, ranges, cross-check |
+| Reason under uncertainty with odds and expected value | `probabilistic-thinking` | Base rates, Bayesian update, EV, asymmetry |
+| Trace downstream effects over time ("and then what?") | `second-order-thinking` | 1st, 2nd, 3rd-order effects, incentive shifts |
 | Assess where a team, product or company stands | `swot-analysis` | S, W, O, T plus TOWS actions |
 | Choose a direction under constraints | `strategic-thinking` | Intent, options, bets, risks |
 | See side effects and why a problem recurs across parts | `systems-thinking` | Loops, delays, leverage points |
@@ -62,6 +64,8 @@ Use these only when the matching skill is not installed. Keep each to the steps 
 - **critical-thinking:** restate the claim; list evidence as cited or missing; list assumptions with "if false"; trace the logic for gaps and bias; give alternatives; conclude with strength and what would change it.
 - **analytical-thinking:** frame the question and baseline; build a driver tree; rank hypotheses with falsifiers; map evidence; answer with the key uncertainty and next data.
 - **fermi-estimation:** write the formula; give low and high with a basis for each factor; combine; cross-check a second way; name the dominant factor.
+- **probabilistic-thinking:** state the hypothesis and decision; set a prior from base rates; weigh new evidence via likelihoods; compute posterior and expected value; check downside asymmetry and next info to buy.
+- **second-order-thinking:** define the action and horizons; map 1st-order effects; trace 2nd and 3rd-order reactions and incentive shifts; pick the best net-long-term move and set watch metrics.
 - **swot-analysis:** define subject and scope; sort items by the internal / external test with evidence; keep the top ones; pair cells into actions; name next steps.
 - **strategic-thinking:** define the win and non-goals; read the landscape; test for advantage; compare 2-4 options with bet, cost, kill signal; choose; list risks and a review trigger.
 - **systems-thinking:** set the boundary; list stocks and flows; find reinforcing and balancing loops; note delays; pick leverage points and their backfire risk.
@@ -79,7 +83,7 @@ Use these only when the matching skill is not installed. Keep each to the steps 
 - Interrogating the user. One question at most, then proceed.
 - Claiming a skill is loaded when it is not. Say which outline you are following.
 
-Worked example: [references/example.md](references/example.md).
+Worked example: [references/example.md](references/example.md). Multi-method playbooks: [references/playbooks.md](references/playbooks.md).
 
 ## Checklist
 

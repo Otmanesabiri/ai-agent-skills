@@ -1,18 +1,22 @@
 {
-  "name": "@ysskrishna/ai-agent-skills",
-  "version": "1.5.4",
-  "description": "Curated Agent Skills (SKILL.md): structured thinking lenses, decision support, and brainstorming workflows for AI coding agents.",
+  "name": "@otmanesabiri/ai-agent-skills",
+  "version": "1.6.0",
+  "description": "Curated Agent Skills (SKILL.md): structured thinking lenses, decision support, and brainstorming workflows for AI coding agents — maintained by Otmane Sabiri.",
   "type": "module",
   "main": "index.js",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "validate": "python3 scripts/validate_repo.py"
+  },
   "license": "MIT",
-  "author": "ysskrishna (https://ysskrishna.space)",
-  "homepage": "https://github.com/ysskrishna/ai-agent-skills",
+  "author": "Otmane Sabiri (https://github.com/Otmanesabiri)",
+  "homepage": "https://github.com/Otmanesabiri/ai-agent-skills",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ysskrishna/ai-agent-skills.git"
+    "url": "git+https://github.com/Otmanesabiri/ai-agent-skills.git"
   },
   "bugs": {
-    "url": "https://github.com/ysskrishna/ai-agent-skills/issues"
+    "url": "https://github.com/Otmanesabiri/ai-agent-skills/issues"
   },
   "engines": {
     "node": ">=18"
@@ -72,6 +76,8 @@
     "tradeoff-analysis",
     "prioritization",
     "fermi-estimation",
+    "second-order-thinking",
+    "probabilistic-thinking",
     "thinking-method-selector",
     "brainstorming",
     "llm",

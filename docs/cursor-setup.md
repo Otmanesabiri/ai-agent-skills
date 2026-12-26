@@ -5,14 +5,14 @@
 Plugin route, no approval needed:
 
 1. Open **Customize, Plugins, Add, From GitHub Repository**.
-2. Enter `github.com/ysskrishna/ai-agent-skills`.
+2. Enter `github.com/Otmanesabiri/ai-agent-skills`.
 
 In Agent chat you can also run `/add-plugin` and give the repo.
 
 Skills-only route, works on every plan:
 
 ```bash
-npx skills add ysskrishna/ai-agent-skills --agent cursor
+npx skills add Otmanesabiri/ai-agent-skills --agent cursor
 ```
 
 Cursor reads skills from `.cursor/skills`, `.agents/skills` and `~/.cursor/skills`.

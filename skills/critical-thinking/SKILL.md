@@ -1,11 +1,11 @@
 ---
 name: critical-thinking
 description: >
-  Use for critical thinking, or when the user wants a claim, plan or decision checked for weak spots: "is this right?", "what am I missing?", "poke holes", "sanity check", "devil's advocate", "red team this". Skip for execution-only tasks and wording edits.
+  Use for critical thinking when checking a claim, plan or decision for flaws: "is this right?", "what am I missing?", "poke holes", "devil's advocate", "red team this". Tests logic and bias. Skip for wording edits.
 license: MIT
 metadata:
-  author: ysskrishna
-  version: "2026.11.15"
+  author: Otmane Sabiri
+  version: "2026.12.25"
 ---
 
 # Critical Thinking
@@ -63,7 +63,7 @@ Credible competing explanations, plans or frames. Keep them plausible, not debat
 - Manufacturing objections to a sound argument. Proportionate beats exhaustive.
 - Arguing with a person's position instead of its chain. If the user is emotionally attached, name it neutrally and continue.
 
-Worked example: [references/example.md](references/example.md).
+Worked example: [references/example.md](references/example.md). Bias & fallacy guide: [references/biases-and-fallacies.md](references/biases-and-fallacies.md).
 
 ## Checklist
 

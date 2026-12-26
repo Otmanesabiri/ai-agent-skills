@@ -3,7 +3,7 @@
 ## Install
 
 ```text
-/plugin marketplace add ysskrishna/ai-agent-skills
+/plugin marketplace add Otmanesabiri/ai-agent-skills
 /plugin install ai-agent-skills@ai-agent-skills
 ```
 
@@ -12,7 +12,7 @@
 From a terminal:
 
 ```bash
-claude plugin marketplace add ysskrishna/ai-agent-skills
+claude plugin marketplace add Otmanesabiri/ai-agent-skills
 claude plugin install ai-agent-skills@ai-agent-skills
 ```
 

@@ -1,0 +1,66 @@
+[
+  {
+    "query": "what are the odds this migration finishes before Q4 given our past slips?",
+    "should_trigger": true
+  },
+  {
+    "query": "should we take this asymmetric bet? 15% chance of $500k upside, $30k cost if it fails",
+    "should_trigger": true
+  },
+  {
+    "query": "update our forecast after seeing the beta retention numbers dropped 8%",
+    "should_trigger": true
+  },
+  {
+    "query": "calculate the expected value of running this enterprise pilot vs skipping it",
+    "should_trigger": true
+  },
+  {
+    "query": "use Bayesian updating to reassess whether our marketing campaign is actually working",
+    "should_trigger": true
+  },
+  {
+    "query": "what base rate should we use before believing this vendor will deliver on time?",
+    "should_trigger": true
+  },
+  {
+    "query": "is it worth paying $5k for a user study first to reduce uncertainty before building?",
+    "should_trigger": true
+  },
+  {
+    "query": "help me think probabilistically about whether to join a seed startup or stay at big tech",
+    "should_trigger": true
+  },
+  {
+    "query": "roughly how many coffee shops are there in Paris?",
+    "should_trigger": false
+  },
+  {
+    "query": "imagine our launch failed badly and tell me all the reasons why",
+    "should_trigger": false
+  },
+  {
+    "query": "score Redis vs RabbitMQ on latency, ops burden and cost",
+    "should_trigger": false
+  },
+  {
+    "query": "why did the build pipeline fail on commit a1b2c3?",
+    "should_trigger": false
+  },
+  {
+    "query": "write a Python function that computes the mean and median of a list",
+    "should_trigger": false
+  },
+  {
+    "query": "we have 20 tickets and room for 6, help me prioritize them",
+    "should_trigger": false
+  },
+  {
+    "query": "brainstorm 10 unconventional onboarding flows for our app",
+    "should_trigger": false
+  },
+  {
+    "query": "is it ethical to train our model on user support chats without opt-in?",
+    "should_trigger": false
+  }
+]

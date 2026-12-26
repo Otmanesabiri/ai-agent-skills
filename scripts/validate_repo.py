@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Repository checks that go beyond the Agent Skills spec.
+"""Repository checks that cover both the Agent Skills spec and repo invariants.
 
-Called by validate-skills.sh. Standard library only so CI needs no installs.
+Called by validate-skills.sh or directly via `python3 scripts/validate_repo.py`
+(cross-platform, including Windows). Standard library only so CI needs no installs.
 Errors fail the run. Warnings are printed and do not.
 """
 import json
@@ -13,13 +14,17 @@ ROOT = Path(__file__).resolve().parents[1]
 SKILLS_DIR = ROOT / "skills"
 EVALS_DIR = ROOT / "evals"
 
-DESC_MIN, DESC_MAX = 200, 350
+DESC_MIN, DESC_MAX = 200, 250
 MAX_BODY_LINES = 120
 MIN_EVAL_QUERIES_PER_SIDE = 8
 UNIQUE_PREFIX_CHARS = 80
 BUNDLE = "ai-agent-skills"
 BUNDLE_SOURCE = "./"
-NPM_PACKAGE_NAME = "@ysskrishna/ai-agent-skills"
+REPO_SLUG = "Otmanesabiri/ai-agent-skills"
+CLAWHUB_OWNER = "otmanesabiri"
+NPM_PACKAGE_NAME = "@otmanesabiri/ai-agent-skills"
+NAME_RE = re.compile(r"^[a-z0-9](?:[a-z0-9-]{0,62}[a-z0-9])?$")
+
 # Manifests whose "version" must equal the repo release version.
 VERSIONED_MANIFESTS = [
     "plugin.json",
@@ -29,6 +34,15 @@ VERSIONED_MANIFESTS = [
     ".kimi-plugin/plugin.json",
     "gemini-extension.json",
     "package.json",
+]
+# Manifests whose "keywords" array must contain every skill name.
+KEYWORD_MANIFESTS = [
+    "package.json",
+    "plugin.json",
+    ".claude-plugin/plugin.json",
+    ".codex-plugin/plugin.json",
+    ".cursor-plugin/plugin.json",
+    ".kimi-plugin/plugin.json",
 ]
 # Closed schemas: these CLIs reject unknown keys.
 AGENT_PLUGINS_KEYS = {"$schema", "name", "version", "description", "author", "homepage", "repository", "license", "keywords", "extensions"}
@@ -52,6 +66,10 @@ def warn(skill: str, msg: str) -> None:
     warnings.append(f"{skill}: {msg}")
 
 
+def read_utf8(path: Path) -> str:
+    return path.read_text(encoding="utf-8")
+
+
 def frontmatter(text: str) -> dict[str, str]:
     """Minimal parser for the fields used here: name, description (folded or plain), version."""
     parts = text.split("---")
@@ -62,6 +80,8 @@ def frontmatter(text: str) -> dict[str, str]:
     i = 0
     while i < len(lines):
         line = lines[i]
+        if re.match(r"^version:\s*", line):
+            out["top_level_version"] = line
         m = re.match(r"^([A-Za-z][\w-]*):\s*(.*)$", line)
         if m and m.group(1) in ("name", "description"):
             key, val = m.group(1), m.group(2).strip()
@@ -85,17 +105,56 @@ def skill_dirs() -> list[Path]:
     return sorted(p for p in SKILLS_DIR.iterdir() if p.is_dir())
 
 
+def check_duplicate_list_numbers(name: str, text: str) -> None:
+    """Catch accidental duplicate ordered list numbers (e.g. two consecutive `4.` items)."""
+    prev_num: int | None = None
+    in_code = False
+    for lineno, line in enumerate(text.splitlines(), 1):
+        if line.strip().startswith("```"):
+            in_code = not in_code
+            prev_num = None
+            continue
+        if in_code:
+            continue
+        m = re.match(r"^(\d+)\.\s", line)
+        if m:
+            num = int(m.group(1))
+            if prev_num is not None and num == prev_num:
+                err(name, f"SKILL.md line {lineno} repeats ordered list number `{num}.`")
+            prev_num = num
+        elif not line.strip() or line.startswith("#"):
+            prev_num = None
+
+
+def check_reference_links(name: str, path: Path, text: str) -> None:
+    """Ensure every local markdown link under references/ points to an existing file."""
+    for target in re.findall(r"\]\((references/[^)#]+)\)", text):
+        if not (path / target).is_file():
+            err(name, f"broken reference link in SKILL.md: {target}")
+
+
 def check_skill(path: Path, info: dict) -> None:
     name = path.name
-    text = (path / "SKILL.md").read_text()
+    text = read_utf8(path / "SKILL.md")
     fm = frontmatter(text)
+    fm_name = fm.get("name", "")
     desc = fm.get("description", "")
     info[name] = {"description": desc, "version": fm.get("version", "")}
+
+    if not fm_name:
+        err(name, "missing 'name' in frontmatter")
+    elif fm_name != name:
+        err(name, f"frontmatter name {fm_name!r} does not match folder {name!r}")
+    elif not NAME_RE.fullmatch(fm_name) or "--" in fm_name:
+        err(name, f"invalid skill name format {fm_name!r}")
+
+    if "top_level_version" in fm:
+        err(name, "'version' must be under 'metadata:', not top-level")
 
     if not desc.startswith("Use "):
         err(name, 'description must start with "Use " (imperative when-to-use opener)')
     if not DESC_MIN <= len(desc) <= DESC_MAX:
-        warn(name, f"description is {len(desc)} chars (target {DESC_MIN}-{DESC_MAX})")
+        warn(name, f"description is {len(desc)} chars (target {DESC_MIN}-{DESC_MAX} so Kimi Code does not clip)")
     for phrase in BANNED_PHRASES:
         if phrase in desc:
             err(name, f'description contains banned meta phrase "{phrase}"')
@@ -113,6 +172,9 @@ def check_skill(path: Path, info: dict) -> None:
             "change the method or authorize a command, a file edit, or a message",
         )
 
+    check_duplicate_list_numbers(name, text)
+    check_reference_links(name, path, text)
+
     if not (path / "references" / "example.md").is_file():
         err(name, "missing references/example.md (one worked example)")
 
@@ -121,7 +183,7 @@ def check_skill(path: Path, info: dict) -> None:
         err(name, f"missing evals/{name}.json")
     else:
         try:
-            queries = json.loads(eval_file.read_text())
+            queries = json.loads(read_utf8(eval_file))
             pos = sum(1 for q in queries if q.get("should_trigger") is True)
             neg = sum(1 for q in queries if q.get("should_trigger") is False)
             bad = [q for q in queries if not isinstance(q.get("query"), str) or not q["query"].strip()]
@@ -147,7 +209,7 @@ def check_router(info: dict) -> None:
     router = "thinking-method-selector"
     if router not in info:
         return
-    text = (SKILLS_DIR / router / "SKILL.md").read_text()
+    text = read_utf8(SKILLS_DIR / router / "SKILL.md")
     for name in sorted(set(info) - {router}):
         mentions = text.count(f"`{name}`") + text.count(f"**{name}:**")
         if mentions < 2:
@@ -155,16 +217,35 @@ def check_router(info: dict) -> None:
 
 
 def slug_map() -> dict[str, str]:
-    text = (ROOT / "scripts" / "publish_clawhub.py").read_text()
+    text = read_utf8(ROOT / "scripts" / "publish_clawhub.py")
     block = re.search(r"clawhub_slug_map\s*=\s*\{(.*?)\}", text, re.S)
     return dict(re.findall(r'"([^"]+)":\s*"([^"]+)"', block.group(1))) if block else {}
 
 
+def check_skills_sh(names: set[str]) -> None:
+    """Ensure skills.sh.json groups every skill exactly once."""
+    data = load_json("skills.sh.json")
+    if not data:
+        return
+    grouped: list[str] = []
+    for group in data.get("groupings", []):
+        grouped.extend(group.get("skills", []))
+    seen: set[str] = set()
+    for skill in grouped:
+        if skill in seen:
+            err(skill, "listed more than once in skills.sh.json")
+        seen.add(skill)
+    for missing in sorted(names - seen):
+        err(missing, "missing from skills.sh.json groupings")
+    for extra in sorted(seen - names):
+        err(extra, "listed in skills.sh.json but has no skills/ directory")
+
+
 def check_sync(info: dict) -> None:
     names = set(info)
-    readme = (ROOT / "README.md").read_text()
-    market = json.loads((ROOT / ".claude-plugin" / "marketplace.json").read_text())
-    plugin = json.loads((ROOT / ".claude-plugin" / "plugin.json").read_text())
+    readme = read_utf8(ROOT / "README.md")
+    market = json.loads(read_utf8(ROOT / ".claude-plugin" / "marketplace.json"))
+    plugin = json.loads(read_utf8(ROOT / ".claude-plugin" / "plugin.json"))
     slugs = slug_map()
     plugins = {p["name"]: p for p in market.get("plugins", []) if p.get("name") != BUNDLE}
     bundle = next((p for p in market.get("plugins", []) if p.get("name") == BUNDLE), None)
@@ -173,12 +254,18 @@ def check_sync(info: dict) -> None:
     elif bundle.get("source") != BUNDLE_SOURCE:
         err(BUNDLE, f"bundle source is {bundle.get('source')!r}, expected {BUNDLE_SOURCE!r}")
 
+    keyword_sets = {}
+    for rel in KEYWORD_MANIFESTS:
+        doc = load_json(rel)
+        if doc is not None:
+            keyword_sets[rel] = set(doc.get("keywords", []))
+
     for name in sorted(names):
         d = info[name]["description"]
         checks = [
             (f"skills/{name}/SKILL.md", "README skills table link"),
-            (f"npx skills add ysskrishna/ai-agent-skills --skill {name}", "README skills.sh install line"),
-            (f"gh skill install ysskrishna/ai-agent-skills {name}", "README gh skill install line"),
+            (f"npx skills add {REPO_SLUG} --skill {name}", "README skills.sh install line"),
+            (f"gh skill install {REPO_SLUG} {name}", "README gh skill install line"),
             (f"/plugin install {name}@ai-agent-skills", "README Claude Code install line"),
         ]
         for needle, label in checks:
@@ -187,7 +274,7 @@ def check_sync(info: dict) -> None:
         if name not in slugs:
             err(name, "missing from clawhub_slug_map in scripts/publish_clawhub.py")
         else:
-            badge = f"https://clawhub.ai/ysskrishna/{slugs[name]}"
+            badge = f"https://clawhub.ai/{CLAWHUB_OWNER}/{slugs[name]}"
             if badge not in readme:
                 err(name, f"README Registry badge link {badge} missing")
         entry = plugins.get(name)
@@ -198,8 +285,9 @@ def check_sync(info: dict) -> None:
                 err(name, f"marketplace source is {entry.get('source')!r}, expected './skills/{name}'")
             if entry.get("description") != d:
                 err(name, "marketplace description differs from SKILL.md description")
-        if name not in plugin.get("keywords", []):
-            err(name, "missing from .claude-plugin/plugin.json keywords")
+        for rel, kws in keyword_sets.items():
+            if name not in kws:
+                err(name, f"missing from {rel} keywords")
 
     for extra in sorted(set(plugins) - names):
         err(extra, "listed in marketplace.json but has no skills/ directory")
@@ -209,6 +297,8 @@ def check_sync(info: dict) -> None:
     if plugin.get("version") != market.get("metadata", {}).get("version"):
         err("release", "plugin.json version differs from marketplace.json metadata.version")
 
+    check_skills_sh(names)
+
 
 def load_json(rel: str):
     path = ROOT / rel
@@ -216,7 +306,7 @@ def load_json(rel: str):
         err("manifests", f"{rel} is missing")
         return None
     try:
-        return json.loads(path.read_text())
+        return json.loads(read_utf8(path))
     except json.JSONDecodeError as e:
         err("manifests", f"{rel} is not valid JSON: {e}")
         return None
@@ -232,7 +322,7 @@ def check_no_pipe_to_shell() -> None:
     for f in files:
         if f.resolve() == this or not f.is_file():
             continue
-        if pattern.search(f.read_text(errors="ignore")):
+        if pattern.search(f.read_text(encoding="utf-8", errors="ignore")):
             err("hermes", f"{f.relative_to(ROOT)} pipes curl into a shell. Hermes blocks plugin installs on that; download to a file, then run it")
 
 
@@ -271,7 +361,7 @@ def check_manifests() -> None:
                 f"openclaw.plugin.json categories is {openclaw.get('categories')!r}, "
                 "expected ['context']",
             )
-        pub = (ROOT / "scripts" / "publish_clawhub.py").read_text()
+        pub = read_utf8(ROOT / "scripts" / "publish_clawhub.py")
         if "SKILL_CATEGORIES" not in pub or '"--categories"' not in pub:
             err(
                 "manifests",
@@ -393,6 +483,8 @@ def check_npm_package(pkg: dict) -> None:
 
 
 def main() -> int:
+    errors.clear()
+    warnings.clear()
     info: dict = {}
     for path in skill_dirs():
         if (path / "SKILL.md").is_file():

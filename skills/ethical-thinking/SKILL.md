@@ -1,11 +1,11 @@
 ---
 name: ethical-thinking
 description: >
-  Use for ethical thinking, or when a plan could harm or unfairly burden people: "should we do this?", "is this fair?", "privacy or bias risk", "who gets hurt?". Maps stakeholders, harms, power and consent. Skip for legal advice, neutral fact lookups and implementation-only work.
+  Use for ethical thinking when a plan could harm or unfairly burden people: "should we do this?", "is this fair?", "privacy or bias risk", "who gets hurt?". Maps stakeholders, harms and consent. Skip for legal advice.
 license: MIT
 metadata:
-  author: ysskrishna
-  version: "2026.11.15"
+  author: Otmane Sabiri
+  version: "2026.12.25"
 ---
 
 # Ethical Thinking

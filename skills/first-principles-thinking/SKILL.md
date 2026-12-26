@@ -1,11 +1,11 @@
 ---
 name: first-principles-thinking
 description: >
-  Use for first principles thinking, or when the user questions an inherited default: "why do we do it this way?", "is this cost really necessary?", "should we copy what competitors do?". Strips analogies and rebuilds from fundamentals. Skip for convention-following checklists.
+  Use for first principles thinking when questioning an inherited default: "why do we do it this way?", "is this cost necessary?", "should we copy competitors?". Strips analogies and rebuilds. Skip for routine checklists.
 license: MIT
 metadata:
-  author: ysskrishna
-  version: "2026.11.15"
+  author: Otmane Sabiri
+  version: "2026.12.25"
 ---
 
 # First Principles Thinking

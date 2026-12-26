@@ -1,11 +1,11 @@
 ---
 name: fermi-estimation
 description: >
-  Use for Fermi estimation, or when a rough number is needed fast: "roughly how many...", "ballpark the cost", "estimate capacity or market size", "is this even feasible?". Decomposes, uses ranges and sanity-checks. Skip when exact data is available or a precise calculation is wanted.
+  Use for Fermi estimation when a rough number is needed fast: "roughly how many...", "ballpark the cost", "estimate capacity or market size", "is this feasible?". Decomposes with ranges. Skip when exact data exists.
 license: MIT
 metadata:
-  author: ysskrishna
-  version: "2026.11.15"
+  author: Otmane Sabiri
+  version: "2026.12.25"
 ---
 
 # Fermi Estimation

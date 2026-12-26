@@ -5,7 +5,7 @@
 From npm (recommended when you want registry installs and cache behavior):
 
 ```bash
-opencode plugin @ysskrishna/ai-agent-skills --global
+opencode plugin @otmanesabiri/ai-agent-skills --global
 ```
 
 Or add the package name in `opencode.json`.
@@ -14,13 +14,13 @@ OpenCode 1.x, in `opencode.json`:
 
 ```json
 {
-  "plugin": ["@ysskrishna/ai-agent-skills"]
+  "plugin": ["@otmanesabiri/ai-agent-skills"]
 }
 ```
 
 ```json
 {
-  "plugin": ["ai-agent-skills@git+https://github.com/ysskrishna/ai-agent-skills.git"]
+  "plugin": ["ai-agent-skills@git+https://github.com/Otmanesabiri/ai-agent-skills.git"]
 }
 ```
 
@@ -28,13 +28,13 @@ OpenCode 2.0.4 or later uses the key `plugins`:
 
 ```json
 {
-  "plugins": ["@ysskrishna/ai-agent-skills"]
+  "plugins": ["@otmanesabiri/ai-agent-skills"]
 }
 ```
 
 ```json
 {
-  "plugins": ["ai-agent-skills@git+https://github.com/ysskrishna/ai-agent-skills.git"]
+  "plugins": ["ai-agent-skills@git+https://github.com/Otmanesabiri/ai-agent-skills.git"]
 }
 ```
 
@@ -57,7 +57,7 @@ Remove the line from `opencode.json`. Updates can be held back by OpenCode's pac
 OpenCode reads `.agents/skills`, `.claude/skills` and `~/.agents/skills`, so this also works with no plugin:
 
 ```bash
-npx skills add ysskrishna/ai-agent-skills
+npx skills add Otmanesabiri/ai-agent-skills
 ```
 
 ## Notes

@@ -1,11 +1,11 @@
 ---
 name: five-whys
 description: >
-  Use for the 5 Whys, or when the user wants the root cause of a failure: "why did this happen?", "this keeps breaking", "write the postmortem", "find the real cause". Asks why repeatedly with evidence at each step, then sets countermeasures. Skip for one-off typos or when the cause is already proven.
+  Use for the 5 Whys when finding the root cause of a failure: "why did this happen?", "this keeps breaking", "write the postmortem", "find the real cause". Traces evidence-backed causes. Skip for obvious typos.
 license: MIT
 metadata:
-  author: ysskrishna
-  version: "2026.11.15"
+  author: Otmane Sabiri
+  version: "2026.12.25"
 ---
 
 # Five Whys

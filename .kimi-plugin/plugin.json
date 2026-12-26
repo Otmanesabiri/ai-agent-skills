@@ -1,11 +1,11 @@
 {
   "name": "ai-agent-skills",
-  "version": "1.5.4",
-  "description": "Curated Agent Skills (SKILL.md): structured thinking lenses, decision support, and brainstorming workflows for AI coding agents.",
+  "version": "1.6.0",
+  "description": "Curated Agent Skills (SKILL.md): structured thinking lenses, decision support, and brainstorming workflows for AI coding agents — maintained by Otmane Sabiri.",
   "author": {
-    "name": "ysskrishna"
+    "name": "Otmane Sabiri"
   },
-  "homepage": "https://github.com/ysskrishna/ai-agent-skills",
+  "homepage": "https://github.com/Otmanesabiri/ai-agent-skills",
   "license": "MIT",
   "keywords": [
     "skills",
@@ -33,6 +33,8 @@
     "tradeoff-analysis",
     "prioritization",
     "fermi-estimation",
+    "second-order-thinking",
+    "probabilistic-thinking",
     "thinking-method-selector",
     "brainstorming",
     "llm",

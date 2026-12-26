@@ -3,7 +3,7 @@
 ## Install
 
 ```bash
-devin plugins install ysskrishna/ai-agent-skills
+devin plugins install Otmanesabiri/ai-agent-skills
 ```
 
 Devin reads this repo's `.claude-plugin/plugin.json` and the `skills/` folder. Only the whole plugin installs, not single skills.
@@ -21,7 +21,7 @@ Use `devin plugins update ai-agent-skills` and `devin plugins uninstall ai-agent
 
 ## Without a plugin
 
-`npx skills add ysskrishna/ai-agent-skills` writes to `.agents/skills`, which `devin skills list` shows.
+`npx skills add Otmanesabiri/ai-agent-skills` writes to `.agents/skills`, which `devin skills list` shows.
 
 ## Notes
 

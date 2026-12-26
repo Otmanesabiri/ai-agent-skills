@@ -30,14 +30,14 @@ clawhub_slug_map = {
     "tradeoff-analysis": "tradeoff-analysis",
     "prioritization": "prioritization",
     "fermi-estimation": "fermi-estimation",
+    "second-order-thinking": "second-order-thinking",
+    "probabilistic-thinking": "probabilistic-thinking",
     "thinking-method-selector": "thinking-method-selector",
 }
 
-SKILLS = [
-]
-
-OWNER_HANDLE = "ysskrishna"
-PACKAGE_NAME = "@ysskrishna/ai-agent-skills"
+OWNER_HANDLE = "otmanesabiri"
+REPO_SLUG = "Otmanesabiri/ai-agent-skills"
+PACKAGE_NAME = "@otmanesabiri/ai-agent-skills"
 PACKAGE_DISPLAY_NAME = "Thinking Methods"
 # ClawHub skill/package --topics (requires clawhub CLI >= 0.26.0). Max five topics.
 PACKAGE_TOPICS = (
@@ -81,7 +81,7 @@ def title_case(slug: str) -> str:
 
 
 def version(skill_dir: Path) -> str:
-    text = (skill_dir / "SKILL.md").read_text()
+    text = (skill_dir / "SKILL.md").read_text(encoding="utf-8")
     m = re.search(r"^\s*version:\s*[\"']?([^\"'\n]+)", text, re.M)
     if not m:
         raise SystemExit(f"no metadata.version in {skill_dir}/SKILL.md")
@@ -89,7 +89,7 @@ def version(skill_dir: Path) -> str:
 
 
 def repo_release_version() -> str:
-    data = json.loads((ROOT / "package.json").read_text())
+    data = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))
     ver = data.get("version")
     if not isinstance(ver, str) or not ver.strip():
         raise SystemExit("package.json version required")
@@ -112,9 +112,12 @@ def clawhub_slug(folder: str) -> str:
     )
 
 
-def target_folders() -> list[str]:
-    if SKILLS:
-        return list(SKILLS)
+def target_folders(selected: list[str] | None = None) -> list[str]:
+    if selected:
+        for folder in selected:
+            if folder not in clawhub_slug_map:
+                raise SystemExit(f"unknown skill {folder!r}; add it to clawhub_slug_map first")
+        return list(selected)
     folders: list[str] = []
     for path in sorted(SKILLS_DIR.iterdir()):
         if not path.is_dir() or not (path / "SKILL.md").is_file():
@@ -236,7 +239,7 @@ def check_package_sync_state() -> PackageSyncState:
     openclaw = ROOT / "openclaw.plugin.json"
     if not openclaw.is_file():
         raise SystemExit("openclaw.plugin.json required for package publish")
-    manifest_version = json.loads(openclaw.read_text()).get("version")
+    manifest_version = json.loads(openclaw.read_text(encoding="utf-8")).get("version")
     if manifest_version != local:
         raise SystemExit(
             f"openclaw.plugin.json version {manifest_version!r} != package.json {local!r}"
@@ -256,7 +259,7 @@ def format_status_line(state: SyncState) -> str:
         return f"{state.folder}  new  ({state.local_version})"
     return (
         f"{state.folder}  update  "
-        f"local {state.local_version} → registry {state.registry_version}"
+        f"local {state.local_version} -> registry {state.registry_version}"
     )
 
 
@@ -268,7 +271,7 @@ def format_package_status_line(state: PackageSyncState) -> str:
         return f"{label}  new  ({state.local_version})"
     return (
         f"{label}  update  "
-        f"local {state.local_version} → registry {state.registry_version}"
+        f"local {state.local_version} -> registry {state.registry_version}"
     )
 
 
@@ -327,7 +330,7 @@ def package_publish_cmd(ver: str, source_dir: Path, dry_run: bool = False) -> li
         "--bundle-format",
         BUNDLE_FORMAT,
         "--source-repo",
-        "ysskrishna/ai-agent-skills",
+        REPO_SLUG,
         "--source-commit",
         git_head(),
         "--source-ref",
@@ -350,8 +353,8 @@ def package_publish_cmd(ver: str, source_dir: Path, dry_run: bool = False) -> li
     ]
 
 
-def cmd_plan() -> None:
-    for folder in target_folders():
+def cmd_plan(selected: list[str] | None = None) -> None:
+    for folder in target_folders(selected):
         state = check_sync_state(folder)
         line = format_status_line(state)
         others = other_owners(state.slug)
@@ -360,16 +363,20 @@ def cmd_plan() -> None:
         print(line)
 
 
-def cmd_publish() -> None:
+def cmd_publish(selected: list[str] | None = None, dry_run: bool = False) -> None:
     published = 0
-    for folder in target_folders():
+    for folder in target_folders(selected):
         state = check_sync_state(folder)
         print(format_status_line(state))
         if state.status == "synced":
             continue
-        subprocess.run(publish_cmd(folder), check=True)
+        cmd = publish_cmd(folder)
+        if dry_run:
+            print("  [dry-run]", " ".join(cmd))
+        else:
+            subprocess.run(cmd, check=True)
+            time.sleep(1)
         published += 1
-        time.sleep(1)
     if published == 0:
         print("Nothing to publish.")
 
@@ -397,13 +404,22 @@ def main() -> None:
         description="Publish skills and OpenClaw bundle package to ClawHub.",
     )
     subparsers = parser.add_subparsers(dest="command", required=True)
-    subparsers.add_parser(
+    plan_p = subparsers.add_parser(
         "plan",
-        help="Per-skill: show new / update / synced (SKILLS list, or all skills/ if empty)",
+        help="Per-skill: show new / update / synced (all skills by default, or pass --skill)",
     )
-    subparsers.add_parser(
+    plan_p.add_argument(
+        "--skill", action="append", dest="skills", help="Limit to one or more skill directory names"
+    )
+    pub_p = subparsers.add_parser(
         "publish",
-        help="Per-skill: publish new or updated (SKILLS list, or all skills/ if empty)",
+        help="Per-skill: publish new or updated skills (all by default, or pass --skill)",
+    )
+    pub_p.add_argument(
+        "--skill", action="append", dest="skills", help="Limit to one or more skill directory names"
+    )
+    pub_p.add_argument(
+        "--dry-run", action="store_true", help="Print publish commands without executing them"
     )
     package = subparsers.add_parser("package", help="OpenClaw bundle-plugin package")
     package_sub = package.add_subparsers(dest="package_command", required=True)
@@ -417,9 +433,9 @@ def main() -> None:
     )
     args = parser.parse_args()
     if args.command == "plan":
-        cmd_plan()
+        cmd_plan(args.skills)
     elif args.command == "publish":
-        cmd_publish()
+        cmd_publish(args.skills, args.dry_run)
     elif args.command == "package":
         if args.package_command == "plan":
             cmd_package_plan()

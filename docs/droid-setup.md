@@ -3,7 +3,7 @@
 ## Install
 
 ```bash
-droid plugin marketplace add ysskrishna/ai-agent-skills
+droid plugin marketplace add Otmanesabiri/ai-agent-skills
 droid plugin install ai-agent-skills@ai-agent-skills --scope user
 ```
 
@@ -30,7 +30,7 @@ droid plugin uninstall ai-agent-skills@ai-agent-skills
 
 - Install the `ai-agent-skills` bundle only. The single-skill plugins in the marketplace install without error but load no skills, because their `SKILL.md` sits at the plugin root.
 - Droid tracks git installs by commit, so the manifest version is informational.
-- `gh skill install ysskrishna/ai-agent-skills --all --agent droid` is another route. It copies skills to `~/.factory/skills/`.
+- `gh skill install Otmanesabiri/ai-agent-skills --all --agent droid` is another route. It copies skills to `~/.factory/skills/`.
 - Factory's own plugin repo takes vendored plugins only, so there is nothing to submit.
 
 ## Status

@@ -11,4 +11,22 @@ Rules for adding queries:
 - Keep 8 positives and 8 negatives per skill. Make at least half of the negatives close to a sibling skill's territory.
 - Keep these files outside `skills/` so they are not shipped with installs.
 
-How to use them: `validate-skills.sh` checks that each file exists and has the right shape. Running them against an agent is manual and optional (paste a prompt, see which skill loads). The method is described at <https://agentskills.io/skill-creation/optimizing-descriptions>.
+## Running the eval suite
+
+`python3 scripts/validate_repo.py` checks that each file exists and has the right shape.
+
+To run automated trigger evaluation against any OpenAI-compatible LLM endpoint (OpenAI, OpenRouter, Ollama, vLLM):
+
+```bash
+# Offline dataset inspection
+python3 scripts/run_evals.py --dry-run
+
+# Full evaluation across all 19 skills (304 queries)
+OPENAI_API_KEY=sk-... python3 scripts/run_evals.py --model gpt-4o-mini
+
+# Single skill or local Ollama model
+OPENAI_BASE_URL=http://localhost:11434/v1 OPENAI_API_KEY=ollama \
+  python3 scripts/run_evals.py --model llama3.1 --skill second-order-thinking
+```
+
+The methodology follows <https://agentskills.io/skill-creation/optimizing-descriptions>.

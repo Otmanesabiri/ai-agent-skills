@@ -5,7 +5,7 @@ Plugins are experimental in Muse, so set `MUSE_EXPERIMENTAL_PLUGINS=1`.
 ## Install
 
 ```bash
-git clone https://github.com/ysskrishna/ai-agent-skills.git
+git clone https://github.com/Otmanesabiri/ai-agent-skills.git
 export MUSE_EXPERIMENTAL_PLUGINS=1
 muse plugins install ./ai-agent-skills --scope user
 muse plugins approve ai-agent-skills
@@ -29,7 +29,7 @@ muse plugins remove ai-agent-skills
 
 ## Notes
 
-- `muse plugins marketplace add ... https://github.com/ysskrishna/ai-agent-skills` does not work for this repo today: the single-skill entries have no manifest of their own and Muse skips them. Install from a clone.
+- `muse plugins marketplace add ... https://github.com/Otmanesabiri/ai-agent-skills` does not work for this repo today: the single-skill entries have no manifest of their own and Muse skips them. Install from a clone.
 - Muse prints `agent-overlay-inactive` warnings for `.claude-plugin/plugin.json`. They are harmless: Muse uses the root `plugin.json` instead.
 - Muse also reads `~/.agents/skills` and `~/.claude/skills`.
 - There is no public Muse plugin directory.

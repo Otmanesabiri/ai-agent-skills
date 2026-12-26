@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Set one release version in every manifest that carries it.
 
-Usage: python3 scripts/bump_version.py 1.4.0
-Then add the CHANGELOG entry and run `bash validate-skills.sh`, which fails if any
+Usage: python3 scripts/bump_version.py 1.6.0
+Then add the CHANGELOG entry and run `python3 scripts/validate_repo.py`, which fails if any
 manifest still has a different version.
 """
 import json
@@ -15,7 +15,7 @@ from validate_repo import BUNDLE, ROOT, VERSIONED_MANIFESTS  # noqa: E402
 
 
 def write(path: Path, data: dict) -> None:
-    path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
+    path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
 def main() -> int:
@@ -26,14 +26,14 @@ def main() -> int:
 
     for rel in VERSIONED_MANIFESTS:
         path = ROOT / rel
-        data = json.loads(path.read_text())
+        data = json.loads(path.read_text(encoding="utf-8"))
         data["version"] = version
         write(path, data)
         print(f"{rel}: {version}")
 
     rel = ".claude-plugin/marketplace.json"
     path = ROOT / rel
-    market = json.loads(path.read_text())
+    market = json.loads(path.read_text(encoding="utf-8"))
     market["metadata"]["version"] = version
     for plugin in market["plugins"]:
         if plugin["name"] == BUNDLE:
@@ -43,7 +43,7 @@ def main() -> int:
 
     openclaw = ROOT / "openclaw.plugin.json"
     if openclaw.is_file():
-        data = json.loads(openclaw.read_text())
+        data = json.loads(openclaw.read_text(encoding="utf-8"))
         data["version"] = version
         write(openclaw, data)
         print(f"openclaw.plugin.json: {version}")

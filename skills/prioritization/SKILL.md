@@ -1,11 +1,11 @@
 ---
 name: prioritization
 description: >
-  Use for prioritization, or when there are more tasks than capacity: "what should we do first?", "rank this backlog", "cut scope for the MVP", "RICE score these". Picks a method (RICE, ICE, MoSCoW, impact-effort), scores items and sets a cut line. Skip for choosing between two designs.
+  Use for prioritization when work exceeds capacity: "what should we do first?", "rank this backlog", "cut scope for the MVP", "RICE score these". Scores with RICE, ICE, MoSCoW or Eisenhower. Skip for A vs B design picks.
 license: MIT
 metadata:
-  author: ysskrishna
-  version: "2026.11.15"
+  author: Otmane Sabiri
+  version: "2026.12.25"
 ---
 
 # Prioritization
@@ -46,6 +46,7 @@ State the choice and why in one line.
 - **ICE** = Impact x Confidence x Ease, each 1-10.
 - **MoSCoW:** Must, Should, Could, Won't (this time). Keep Musts to roughly 60% of capacity so there is room for surprises.
 - **Impact-effort:** place each item in quick wins (high impact, low effort), big bets, fill-ins or avoid.
+- **Eisenhower:** sort into Do now (urgent + important), Schedule (important, not urgent), Delegate (urgent, not important), or Drop (neither).
 
 Show the table with one-line basis for each score.
 
@@ -67,7 +68,7 @@ Compare the top of the list with your intuition. If they disagree, find the inpu
 - Gaming: the scorer favors a pet item. Have someone else check the top 3 inputs.
 - Hiding that the ranking serves a goal. State the goal; a different goal changes the order.
 
-Worked example: [references/example.md](references/example.md).
+Worked example: [references/example.md](references/example.md). Framework guide: [references/frameworks.md](references/frameworks.md).
 
 ## Checklist
 

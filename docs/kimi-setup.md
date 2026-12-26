@@ -5,7 +5,7 @@
 Kimi Code has no `plugins` subcommand. Install from inside the app:
 
 ```text
-/plugins install https://github.com/ysskrishna/ai-agent-skills
+/plugins install https://github.com/Otmanesabiri/ai-agent-skills
 ```
 
 Choose **Trust and install**, then run `/reload` or start a new session.
@@ -22,7 +22,7 @@ Manage the plugin in `/plugins`. A URL install takes the latest release, or the 
 
 ## Without a plugin
 
-Kimi reads `~/.agents/skills` and `.agents/skills`, so `npx skills add ysskrishna/ai-agent-skills` also works.
+Kimi reads `~/.agents/skills` and `.agents/skills`, so `npx skills add Otmanesabiri/ai-agent-skills` also works.
 
 ## Notes
 

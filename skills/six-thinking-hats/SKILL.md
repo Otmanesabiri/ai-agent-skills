@@ -1,11 +1,11 @@
 ---
 name: six-thinking-hats
 description: >
-  Use for Six Thinking Hats or de Bono's parallel thinking, or when a decision or idea needs facts, gut feel, risks, benefits and new options kept apart: "look at this from all sides", "full perspective check". Skip for plain factual questions or single-angle hot takes.
+  Use for Six Thinking Hats or parallel thinking when facts, feelings, risks, benefits and ideas should stay separate: "look at this from all sides", "full perspective check". Runs structured passes. Skip for quick hot takes.
 license: MIT
 metadata:
-  author: ysskrishna
-  version: "2026.11.15"
+  author: Otmane Sabiri
+  version: "2026.12.25"
 ---
 
 # Six Thinking Hats

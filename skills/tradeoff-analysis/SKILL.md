@@ -1,11 +1,11 @@
 ---
 name: tradeoff-analysis
 description: >
-  Use for tradeoff analysis, or when the user must pick between concrete options: "A or B?", "which library should we use?", "build vs buy", "compare these approaches". Scores options on weighted criteria, tests sensitivity and reversibility. Skip for open ideation or single-option reviews.
+  Use for tradeoff analysis when picking between concrete options: "A or B?", "which library should we use?", "build vs buy", "compare these approaches". Scores weighted criteria, sensitivity and reversibility. Skip for open ideation.
 license: MIT
 metadata:
-  author: ysskrishna
-  version: "2026.11.15"
+  author: Otmane Sabiri
+  version: "2026.12.25"
 ---
 
 # Tradeoff Analysis
@@ -63,7 +63,7 @@ The pick, the main reason, the main cost you accept, and **what would change the
 - Scores from impressions with no basis. Mark them `[ESTIMATED]`.
 - Ignoring the cost of changing course later.
 
-Worked example: [references/example.md](references/example.md).
+Worked example: [references/example.md](references/example.md). ADR output template: [references/adr-template.md](references/adr-template.md).
 
 ## Checklist
 

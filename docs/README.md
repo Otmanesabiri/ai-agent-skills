@@ -73,6 +73,6 @@ Every CLI above installs straight from this public repo. Official directories (A
 
 ## Known limits
 
-- Kimi Code cuts skill descriptions to about 250 characters in its prompt, so the trailing "Skip for ..." clause can be clipped.
+- Kimi Code cuts skill descriptions around 250 characters in its prompt; all skill descriptions in this repo are kept under 250 characters so trailing "Skip ..." clauses stay intact.
 - Grok and Factory Droid do not load the single-skill Claude plugins. Use the bundle.
 - Gemini CLI and Qwen Code install from the latest GitHub Release, so they get a new version only after a release is published.

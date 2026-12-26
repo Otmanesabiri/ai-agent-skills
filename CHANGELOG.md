@@ -5,6 +5,29 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.6.0] - 2026-12-25
+
+### Added
+
+- **Two new thinking skills (19 total)** — [`second-order-thinking`](skills/second-order-thinking/SKILL.md) (tracing 1st, 2nd and 3rd-order consequences and incentive shifts over time) and [`probabilistic-thinking`](skills/probabilistic-thinking/SKILL.md) (base rates, Bayesian updating, expected value and ruin-risk asymmetry), each with worked examples and 16 trigger eval queries.
+- **Deep-dive reference guides (`references/`)** — added progressive-disclosure sheets for [`systems-thinking/references/archetypes.md`](skills/systems-thinking/references/archetypes.md), [`critical-thinking/references/biases-and-fallacies.md`](skills/critical-thinking/references/biases-and-fallacies.md), [`prioritization/references/frameworks.md`](skills/prioritization/references/frameworks.md), [`tradeoff-analysis/references/adr-template.md`](skills/tradeoff-analysis/references/adr-template.md), and [`thinking-method-selector/references/playbooks.md`](skills/thinking-method-selector/references/playbooks.md).
+- **Automated eval runner & unit test suite** — [`scripts/run_evals.py`](scripts/run_evals.py) evaluates all 304 trigger queries against any OpenAI-compatible LLM endpoint (precision, recall, F1, confusion summary); [`tests/index.test.js`](tests/index.test.js) tests the OpenCode V1/V2 plugin entry and frontmatter parser; [`tests/test_validate_repo.py`](tests/test_validate_repo.py) tests repository validators and scaffolding logic.
+- **Skill scaffolding tool** — [`scripts/new_skill.py`](scripts/new_skill.py) generates a compliant skill, example, evals, and manifest wiring in one command.
+- **Contributor docs** — added [`CONTRIBUTING.md`](CONTRIBUTING.md), GitHub issue templates, and PR template.
+
+### Changed
+
+- **Repository personalization (Otmane Sabiri)** — adapted manifests, docs, npm package (`@otmanesabiri/ai-agent-skills`), and README for [`Otmanesabiri/ai-agent-skills`](https://github.com/Otmanesabiri/ai-agent-skills), while preserving original MIT attribution to Y. Siva Sai Krishna in [`LICENSE`](LICENSE) and [`README.md`](README.md).
+- **Kimi Code description compatibility** — tightened all 19 skill descriptions to 209–245 characters so trailing `Skip ...` clauses are never truncated on Kimi Code.
+- **Stricter cross-platform validation** — [`scripts/validate_repo.py`](scripts/validate_repo.py) now runs full spec checks standalone (including on Windows), checks `skills.sh.json`, verifies `keywords` across all six manifests, catches broken `references/` links and duplicate ordered list numbers, and enforces explicit UTF-8 reads.
+- **CI & ClawHub publishing** — hardened [`release.yml`](.github/workflows/release.yml) with `validate-release` and built-in changelog extraction (removing unpinned third-party action tags), expanded `paths:` in [`validate-skills.yml`](.github/workflows/validate-skills.yml) to run JS/Python tests, and added `--skill` and `--dry-run` flags to [`scripts/publish_clawhub.py`](scripts/publish_clawhub.py).
+
+### Fixed
+
+- Fixed duplicate `4.` ordered-list numbering in `analytical-thinking`, `creative-thinking`, `design-thinking`, `strategic-thinking`, and `systems-thinking`.
+- Added the missing **Eisenhower** scoring description to Step 2 of [`prioritization`](skills/prioritization/SKILL.md).
+- Removed tracked `.DS_Store`, updated `.gitignore`, cleaned the stale TODO in [`.github/SECURITY.md`](.github/SECURITY.md), and fixed the outdated `CLAUDE.md` comment in [`validate-skills.sh`](validate-skills.sh).
+
 ## [1.5.4] - 2026-11-14
 
 ### Fixed
@@ -161,7 +184,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Repository foundations** — README, MIT license, CODEOWNERS, and GitHub Sponsors funding metadata.
 
 
-[1.5.4]: https://github.com/ysskrishna/ai-agent-skills/compare/v1.5.3...v1.5.4
+[1.6.0]: https://github.com/Otmanesabiri/ai-agent-skills/compare/v1.5.4...v1.6.0
+[1.5.4]: https://github.com/Otmanesabiri/ai-agent-skills/compare/v1.5.3...v1.5.4
 [1.5.3]: https://github.com/ysskrishna/ai-agent-skills/compare/v1.5.2...v1.5.3
 [1.5.2]: https://github.com/ysskrishna/ai-agent-skills/compare/v1.5.1...v1.5.2
 [1.5.1]: https://github.com/ysskrishna/ai-agent-skills/compare/v1.5.0...v1.5.1

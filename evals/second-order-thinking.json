@@ -1,0 +1,66 @@
+[
+  {
+    "query": "if we add a free tier with no credit card required, and then what happens in 6 months?",
+    "should_trigger": true
+  },
+  {
+    "query": "walk me through the second-order consequences of making all meetings optional",
+    "should_trigger": true
+  },
+  {
+    "query": "how will incentives shift if we reward support reps strictly on ticket close speed?",
+    "should_trigger": true
+  },
+  {
+    "query": "this shortcut saves 2 weeks now, what are the downstream effects a year from now?",
+    "should_trigger": true
+  },
+  {
+    "query": "think through the unintended consequences of raising our API rate limits for free users",
+    "should_trigger": true
+  },
+  {
+    "query": "use second-order thinking on our plan to mandate 4 days in office",
+    "should_trigger": true
+  },
+  {
+    "query": "if we cut QA headcount to save budget this quarter, what happens two quarters later?",
+    "should_trigger": true
+  },
+  {
+    "query": "what knock-on effects will happen if we auto-close stale GitHub issues after 14 days?",
+    "should_trigger": true
+  },
+  {
+    "query": "why did the checkout service crash last night?",
+    "should_trigger": false
+  },
+  {
+    "query": "compare Postgres and DynamoDB for our event store",
+    "should_trigger": false
+  },
+  {
+    "query": "roughly how many GPUs do we need to serve 10k concurrent users?",
+    "should_trigger": false
+  },
+  {
+    "query": "fix the null pointer exception in auth.ts line 42",
+    "should_trigger": false
+  },
+  {
+    "query": "rank these 15 backlog items for next sprint",
+    "should_trigger": false
+  },
+  {
+    "query": "give me 12 creative names for a developer CLI tool",
+    "should_trigger": false
+  },
+  {
+    "query": "do a SWOT analysis of our mobile app",
+    "should_trigger": false
+  },
+  {
+    "query": "what is the HTTP status code for Too Many Requests?",
+    "should_trigger": false
+  }
+]

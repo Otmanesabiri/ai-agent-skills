@@ -5,13 +5,13 @@
 As an extension (all skills in one install):
 
 ```bash
-gemini extensions install https://github.com/ysskrishna/ai-agent-skills
+gemini extensions install https://github.com/Otmanesabiri/ai-agent-skills
 ```
 
 Or install only the skills:
 
 ```bash
-gemini skills install https://github.com/ysskrishna/ai-agent-skills.git --path skills
+gemini skills install https://github.com/Otmanesabiri/ai-agent-skills.git --path skills
 ```
 
 Add `--consent` to skip the confirmation prompt. Add `--scope workspace` to limit skills to the current project.

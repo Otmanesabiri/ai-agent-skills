@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: Release tag (must match package.json), e.g. v1.0.0
+        description: Release tag (must match package.json), e.g. v1.6.0
         required: true
         type: string
 
@@ -47,15 +47,17 @@ jobs:
       - name: Validate skills and repository
         run: bash validate-skills.sh
 
-      - name: Syntax-check OpenCode entry
-        run: node --check index.js
-
       - name: Use Node.js for publish
         uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           package-manager-cache: false
           node-version: "22"
           registry-url: https://registry.npmjs.org
+
+      - name: Syntax-check and test OpenCode entry
+        run: |
+          node --check index.js
+          node --test tests/*.test.js
 
       - name: Upgrade npm for trusted publishing
         run: npm install -g npm@latest
@@ -65,7 +67,7 @@ jobs:
         run: |
           set -euo pipefail
           VERSION=$(node -p "require('./package.json').version")
-          if npm view "@ysskrishna/ai-agent-skills@${VERSION}" version 2>/dev/null; then
+          if npm view "@otmanesabiri/ai-agent-skills@${VERSION}" version 2>/dev/null; then
             echo "skip_publish=true" >> "$GITHUB_OUTPUT"
             echo "Version ${VERSION} is already on npm; skipping publish."
           else

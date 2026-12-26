@@ -3,7 +3,7 @@
 ## Install
 
 ```bash
-agy plugin install https://github.com/ysskrishna/ai-agent-skills
+agy plugin install https://github.com/Otmanesabiri/ai-agent-skills
 ```
 
 From a local clone: `agy plugin install ./ai-agent-skills`.
@@ -19,7 +19,7 @@ Inside Antigravity, type `/ai-agent-skills:` to see the namespaced skills. Listi
 ## Update and remove
 
 ```bash
-agy plugin install https://github.com/ysskrishna/ai-agent-skills   # reinstall to update
+agy plugin install https://github.com/Otmanesabiri/ai-agent-skills   # reinstall to update
 agy plugin uninstall ai-agent-skills
 ```
 

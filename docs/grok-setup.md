@@ -3,7 +3,7 @@
 ## Install
 
 ```bash
-grok plugin install ysskrishna/ai-agent-skills --trust
+grok plugin install Otmanesabiri/ai-agent-skills --trust
 ```
 
 Without `--trust`, Grok prints a warning and stops.

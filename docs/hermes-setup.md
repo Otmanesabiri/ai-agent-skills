@@ -3,8 +3,8 @@
 ## Install (recommended: skills tap)
 
 ```bash
-hermes skills tap add ysskrishna/ai-agent-skills
-hermes skills install ysskrishna/ai-agent-skills/five-whys
+hermes skills tap add Otmanesabiri/ai-agent-skills
+hermes skills install Otmanesabiri/ai-agent-skills/five-whys
 ```
 
 Repeat the second command for each skill you want. Installed skills are normal Hermes skills.
@@ -20,13 +20,13 @@ hermes skills list --source hub
 ```bash
 hermes skills update
 hermes skills uninstall five-whys
-hermes skills tap remove ysskrishna/ai-agent-skills
+hermes skills tap remove Otmanesabiri/ai-agent-skills
 ```
 
 ## Plugin route (with a caveat)
 
 ```bash
-hermes plugins install ysskrishna/ai-agent-skills --enable
+hermes plugins install Otmanesabiri/ai-agent-skills --enable
 ```
 
 This installs and enables the plugin, but Hermes does not list plugin skills in the model's skill index. They load only when something calls `skill_view("ai-agent-skills:<skill>")`. Use the tap if you want skills picked automatically.

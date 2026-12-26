@@ -5,7 +5,7 @@ Needs Codex CLI v0.122 or later.
 ## Install
 
 ```bash
-codex plugin marketplace add ysskrishna/ai-agent-skills
+codex plugin marketplace add Otmanesabiri/ai-agent-skills
 codex plugin add ai-agent-skills@ai-agent-skills
 ```
 

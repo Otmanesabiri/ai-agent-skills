@@ -17,7 +17,8 @@ skills/
       example.md    # required; one worked example
 evals/
   {skill-name}.json # required; trigger eval queries (see evals/README.md)
-scripts/            # publish_clawhub.py (ClawHub sync), validate_repo.py (repo checks), test_installs.sh (real install tests), bump_version.py
+scripts/            # publish_clawhub.py (ClawHub sync), validate_repo.py (repo checks), new_skill.py (scaffolding), run_evals.py (LLM trigger evals), test_installs.sh (real install tests), bump_version.py
+tests/              # JS (node --test) and Python (unittest) unit tests
 docs/               # one install guide per CLI
 .claude-plugin/     # Claude Code plugin + marketplace metadata (also read by Copilot CLI, Qwen, Antigravity, Grok, Devin, Muse)
 .agents/ .codex-plugin/ .cursor-plugin/ .kimi-plugin/   # Codex/Droid, Codex, Cursor, Kimi manifests
@@ -25,29 +26,31 @@ plugin.json gemini-extension.json package.json index.js # Agent Plugins 1.0, Gem
 .github/workflows/  # validation on PRs, install tests, release automation (GitHub Releases on version tags)
 ```
 
-Run `bash validate-skills.sh` before every commit. It checks each skill against the spec and runs `scripts/validate_repo.py` (description rules, example and eval files, and that the files below stay in sync).
+Run `python3 scripts/validate_repo.py` (cross-platform) or `bash validate-skills.sh` before every commit, plus `node --test tests/*.test.js` and `python3 -m unittest discover -s tests -p "test_*.py"`.
 
-When you add or rename a skill, keep these in sync:
+When you add or rename a skill, run `python3 scripts/new_skill.py <skill-name> --group "<Group>"` and keep these in sync:
 
-- [README.md](README.md) — **Skills** table (including **Registry** badge column), **Installation** section, and footer ClawHub link when applicable.
+- [README.md](README.md) — **Skills** table (including **Registry** badge column), **Installation** section, and footer links.
 - [evals/](evals/) — `evals/{skill-name}.json` with 8 should-trigger and 8 near-miss should-not-trigger queries.
 - [scripts/publish_clawhub.py](scripts/publish_clawhub.py) — `clawhub_slug_map` entry (and publish when listing on ClawHub).
 - [.claude-plugin/marketplace.json](.claude-plugin/marketplace.json) — `plugins` catalog for Claude Code.
+- [skills.sh.json](skills.sh.json) — category grouping entry.
+- `keywords` across `package.json`, `plugin.json`, `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`, `.cursor-plugin/plugin.json`, and `.kimi-plugin/plugin.json`.
 - Claude Code install line: `/plugin install {skill-name}@ai-agent-skills`. The `ai-agent-skills` bundle plugin picks up new skills from `skills/` by itself, and the other CLI manifests point at `skills/`, so they need no per-skill edit.
-- [skills.sh](https://skills.sh) install line: `npx skills add ysskrishna/ai-agent-skills --skill {skill-name}`.
-- GitHub CLI install line: `gh skill install ysskrishna/ai-agent-skills {skill-name}`.
+- [skills.sh](https://skills.sh) install line: `npx skills add Otmanesabiri/ai-agent-skills --skill {skill-name}`.
+- GitHub CLI install line: `gh skill install Otmanesabiri/ai-agent-skills {skill-name}`.
 
 ## README registry badges (ClawHub)
 
-The README **Skills** table has a right-hand **Registry** column (generic label—not “ClawHub” in the header). Each cell is a shields.io badge linking to that skill’s public listing on [ClawHub](https://clawhub.ai/user/ysskrishna).
+The README **Skills** table has a right-hand **Registry** column (generic label—not “ClawHub” in the header). Each cell is a shields.io badge linking to that skill’s public listing on [ClawHub](https://clawhub.ai/user/otmanesabiri).
 
 **Per-skill badge** (copy pattern; substitute `{clawhub-slug}`):
 
 ```markdown
-[![Clawhub](https://img.shields.io/badge/Clawhub-informational)](https://clawhub.ai/ysskrishna/{clawhub-slug})
+[![Clawhub](https://img.shields.io/badge/Clawhub-informational)](https://clawhub.ai/otmanesabiri/{clawhub-slug})
 ```
 
-**Listing URL:** `https://clawhub.ai/ysskrishna/{clawhub-slug}`
+**Listing URL:** `https://clawhub.ai/otmanesabiri/{clawhub-slug}`
 
 **Slug source:** `clawhub_slug_map` in [scripts/publish_clawhub.py](scripts/publish_clawhub.py). Keys are skill **directory** names under `skills/`; values are the ClawHub slug. When they match, use the directory name as the slug. Remapped today:
 
@@ -60,10 +63,10 @@ Add a new row to `clawhub_slug_map` whenever you publish a skill to ClawHub, the
 
 ### ClawHub slugs are per owner
 
-Several owners can publish the same slug, so a slug already in use does not block publishing under `ysskrishna`. The cost is ambiguity for users (`clawhub inspect <slug>` and likely `install` report `AMBIGUOUS_SKILL_SLUG`). Policy: use the natural skill name as the slug, accept collisions, and remap only when a name is unusable.
+Several owners can publish the same slug, so a slug already in use does not block publishing under `otmanesabiri`. The cost is ambiguity for users (`clawhub inspect <slug>` and likely `install` report `AMBIGUOUS_SKILL_SLUG`). Policy: use the natural skill name as the slug, accept collisions, and remap only when a name is unusable.
 
 - Check state with `python3 scripts/publish_clawhub.py plan`. It reads my version through the registry's `owner` parameter and lists other owners of the same slug.
-- **OpenClaw bundle on ClawHub:** keep `openclaw.plugin.json` (`id` = bundle name, `name` = display name Thinking Methods) in sync via `bump_version.py`. Publish with `python3 scripts/publish_clawhub.py package plan` / `package publish [--dry-run]`. The script stages a minimal folder (skills, assets, `openclaw.plugin.json`, one host manifest such as `.cursor-plugin/plugin.json`) and runs `clawhub package publish` with `--family bundle-plugin` (package name `@ysskrishna/ai-agent-skills`). Do not upload the full repo tree or ClawPack-only tarballs with multiple bundle manifests. ClawHub needs `openclaw.compat.pluginApi` and `openclaw.build.openclawVersion` in `package.json`; `validate_repo.py` checks both. Bump `build.openclawVersion` when you retest against a newer OpenClaw. `.clawhubignore` applies to ad-hoc folder publishes from the repo root, not the script’s staged bundle.
+- **OpenClaw bundle on ClawHub:** keep `openclaw.plugin.json` (`id` = bundle name, `name` = display name Thinking Methods) in sync via `bump_version.py`. Publish with `python3 scripts/publish_clawhub.py package plan` / `package publish [--dry-run]`. The script stages a minimal folder (skills, assets, `openclaw.plugin.json`, one host manifest such as `.cursor-plugin/plugin.json`) and runs `clawhub package publish` with `--family bundle-plugin` (package name `@otmanesabiri/ai-agent-skills`). Do not upload the full repo tree or ClawPack-only tarballs with multiple bundle manifests. ClawHub needs `openclaw.compat.pluginApi` and `openclaw.build.openclawVersion` in `package.json`; `validate_repo.py` checks both. Bump `build.openclawVersion` when you retest against a newer OpenClaw. `.clawhubignore` applies to ad-hoc folder publishes from the repo root, not the script’s staged bundle.
 - Do not rely on `clawhub inspect <slug>` to decide whether a slug exists. It fails on ambiguous slugs and can miss skills that `clawhub search` finds. Use inspect and search together when scouting a new name.
 
 ## Creating a new skill
@@ -77,8 +80,8 @@ Skills follow the [Agent Skills Open Standard](https://agentskills.io/).
    - Add a row to the **Skills** table with a **Registry** badge (see [README registry badges (ClawHub)](#readme-registry-badges-clawhub)).
    - Add the skill to `clawhub_slug_map` in [scripts/publish_clawhub.py](scripts/publish_clawhub.py) if it is published on ClawHub.
    - Extend **Installation** with a Claude Code line: `/plugin install {skill-name}@ai-agent-skills`.
-   - Extend **Installation** with a [skills.sh](https://skills.sh) line: `npx skills add ysskrishna/ai-agent-skills --skill {skill-name}`.
-   - Extend **Installation** with a GitHub CLI line: `gh skill install ysskrishna/ai-agent-skills {skill-name}`.
+   - Extend **Installation** with a [skills.sh](https://skills.sh) line: `npx skills add Otmanesabiri/ai-agent-skills --skill {skill-name}`.
+   - Extend **Installation** with a GitHub CLI line: `gh skill install Otmanesabiri/ai-agent-skills {skill-name}`.
    - Follow the examples already in the README.
 5. Register the skill in [.claude-plugin/marketplace.json](.claude-plugin/marketplace.json).
    - Add a matching entry to the `plugins` array (`name`, `source`, `description`, and `skills`). The `description` must equal the `SKILL.md` description exactly.
@@ -108,7 +111,7 @@ description: >
 | Field         | Required | Constraints |
 | ------------- | -------- | ----------- |
 | `name`        | Yes      | 1–64 chars. Lowercase alphanumeric and hyphens only. Must match the directory name. |
-| `description` | Yes    | 1–1024 chars by the spec; this repo targets 200–350. Primary trigger signal: imperative when-to-use, user intent, concrete triggers (see **Description field** below). |
+| `description` | Yes    | 1–1024 chars by the spec; this repo targets 200–250 (so Kimi Code never clips `Skip ...`). Primary trigger signal: imperative when-to-use, user intent, concrete triggers (see **Description field** below). |
 | `license`     | No       | License name or reference to a bundled license file. |
 | `metadata`    | No       | Arbitrary key-value pairs (e.g. `author`, `version`). |
 
@@ -132,7 +135,7 @@ Write the `description` so it works at a glance:
 3. **User situation and quoted phrases** — most users never name a method. List the situations and 3–4 realistic phrases ("what could go wrong?", "A or B?") that should load the skill.
 4. **One clause on what it does**, then a **Skip** clause (required, validated). State boundaries as **task shape** (execution-only, plain factual lookup, exact data available, etc.). **Do not** point at other skills in this repo by name or “use skill Y instead” routing; those lists go stale as the catalog grows. Cross-skill routing lives in the `thinking-method-selector` body.
 5. **No meta text** — never describe how the match works (“naming it or directing use with typos is decisive”). Validation rejects that boilerplate. It wastes the first characters, which listings truncate first.
-6. **Length** — 200–350 characters. Claude Code caps each listing entry at 1,536 characters and drops descriptions when the whole listing exceeds its budget (1% of the context window), so every extra character costs every skill.
+6. **Length** — 200–250 characters. Claude Code caps each listing entry at 1,536 characters and drops descriptions when the whole listing exceeds its budget (1% of the context window), while Kimi Code clips around 250 characters — keeping descriptions under 250 protects every host.
 7. **First 80 characters unique** across skills (validated).
 
 Put trigger guidance in **frontmatter `description`**, not only in the body—the body loads after the skill is already chosen. Test changes against the queries in `evals/{skill-name}.json`, adding queries that failed.
@@ -212,4 +215,4 @@ When you ship a **repository** semver release (distinct from per-skill `metadata
 
 Gemini CLI and Qwen Code install from the **latest GitHub Release**, so a release must exist for a new version to reach their users.
 
-Then push an annotated Git tag `vX.Y.Z`; [.github/workflows/release.yml](.github/workflows/release.yml) creates the GitHub Release with `ysskrishna/changelog-release-action@v1` from the matching nonempty `CHANGELOG.md` section, titled `Release <tag>`. Missing or empty notes fail; there is no fallback. The same tag triggers [.github/workflows/publish-npm.yml](.github/workflows/publish-npm.yml) (npm trusted publishing, `prod` environment). When you change npm `files`, OpenCode/Pi install docs, or publish steps, keep `package.json`, `scripts/validate_repo.py`, README, and `docs/opencode-setup.md` / `docs/pi-setup.md` in sync.
+Then push an annotated Git tag `vX.Y.Z`; [.github/workflows/release.yml](.github/workflows/release.yml) validates the tag, runs `validate-skills.sh`, extracts the matching nonempty `CHANGELOG.md` section, and creates the GitHub Release titled `Release <tag>`. Missing or empty notes fail; there is no fallback. The same tag triggers [.github/workflows/publish-npm.yml](.github/workflows/publish-npm.yml) (npm trusted publishing, `prod` environment). When you change npm `files`, OpenCode/Pi install docs, or publish steps, keep `package.json`, `scripts/validate_repo.py`, README, and `docs/opencode-setup.md` / `docs/pi-setup.md` in sync.

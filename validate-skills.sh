@@ -18,7 +18,7 @@ echo ""
 echo "Reference: https://agentskills.io/specification.md"
 echo ""
 
-# Validation rules from CLAUDE.md
+# Validation rules from AGENTS.md
 # REQUIRED: name, description
 # OPTIONAL: license, metadata
 # name: 1-64 chars, lowercase a-z, numbers, hyphens only, must match directory
@@ -40,8 +40,8 @@ for skill_dir in "$SKILLS_DIR"/*/; do
         continue
     fi
 
-    # Extract frontmatter (between the first two `---` markers, exclusive)
-    frontmatter=$(awk '/^---$/{count++; next} count==1' "$skill_file")
+    # Extract frontmatter (between the first two `---` markers, exclusive; CRLF-safe)
+    frontmatter=$(tr -d '\r' < "$skill_file" | awk '/^---$/{count++; next} count==1')
 
     # Validate frontmatter exists
     if [[ -z "$frontmatter" ]]; then
@@ -166,7 +166,8 @@ done
 # Repository-level checks: description rules, example and eval files, README / marketplace / slug map sync.
 echo ""
 echo "Repository checks"
-if ! python3 "$(dirname "$0")/scripts/validate_repo.py"; then
+PYTHON_BIN=$(command -v python3 >/dev/null 2>&1 && python3 --version >/dev/null 2>&1 && echo python3 || echo python)
+if ! "$PYTHON_BIN" "$(dirname "$0")/scripts/validate_repo.py"; then
     ISSUES=$((ISSUES + 1))
 fi
 

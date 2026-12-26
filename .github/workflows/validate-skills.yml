@@ -1,4 +1,4 @@
-# Run validate-skills.sh: spec checks per skill plus repo checks (descriptions, examples, evals, README / marketplace / slug map sync).
+# Run validate-skills.sh plus unit tests (JS & Python) on every relevant change.
 name: Validate skills
 
 on:
@@ -8,9 +8,14 @@ on:
       - "skills/**"
       - "evals/**"
       - "scripts/**"
+      - "tests/**"
       - "README.md"
+      - "AGENTS.md"
+      - "CHANGELOG.md"
       - "docs/**"
       - "plugin.json"
+      - "openclaw.plugin.json"
+      - "skills.sh.json"
       - "package.json"
       - "index.js"
       - "gemini-extension.json"
@@ -29,9 +34,14 @@ on:
       - "skills/**"
       - "evals/**"
       - "scripts/**"
+      - "tests/**"
       - "README.md"
+      - "AGENTS.md"
+      - "CHANGELOG.md"
       - "docs/**"
       - "plugin.json"
+      - "openclaw.plugin.json"
+      - "skills.sh.json"
       - "package.json"
       - "index.js"
       - "gemini-extension.json"
@@ -61,5 +71,16 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Setup Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: "22"
+
       - name: Validate skills and repository
         run: bash validate-skills.sh
+
+      - name: Run JavaScript unit tests
+        run: node --test tests/*.test.js
+
+      - name: Run Python unit tests
+        run: python3 -m unittest discover -s tests -p "test_*.py" -v

@@ -1,12 +1,12 @@
 {
   "id": "ai-agent-skills",
   "name": "Thinking Methods",
-  "description": "Curated Agent Skills (SKILL.md): structured thinking lenses, decision support, and brainstorming workflows for AI coding agents.",
-  "version": "1.5.4",
+  "description": "Curated Agent Skills (SKILL.md): structured thinking lenses, decision support, and brainstorming workflows for AI coding agents — maintained by Otmane Sabiri.",
+  "version": "1.6.0",
   "categories": [
     "context"
   ],
-  "icon": "https://raw.githubusercontent.com/ysskrishna/ai-agent-skills/main/assets/icon.png",
+  "icon": "https://raw.githubusercontent.com/Otmanesabiri/ai-agent-skills/main/assets/icon.png",
   "skills": [
     "./skills"
   ]

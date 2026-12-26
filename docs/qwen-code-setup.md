@@ -3,7 +3,7 @@
 ## Install
 
 ```bash
-qwen extensions install ysskrishna/ai-agent-skills:ai-agent-skills
+qwen extensions install Otmanesabiri/ai-agent-skills:ai-agent-skills
 ```
 
 The part after the colon picks the plugin from this repo's marketplace. `ai-agent-skills` is the bundle. Add `--consent` to skip the security prompt. Without a colon Qwen asks you to pick a plugin, which needs an interactive terminal.
@@ -26,7 +26,7 @@ qwen extensions uninstall ai-agent-skills
 ## Notes
 
 - GitHub installs use the **latest GitHub Release**. A new version reaches users after a release is published and marked latest.
-- Qwen converts the Claude plugin layout on install. Single-skill plugins work too (`ysskrishna/ai-agent-skills:five-whys`).
+- Qwen converts the Claude plugin layout on install. Single-skill plugins work too (`Otmanesabiri/ai-agent-skills:five-whys`).
 - Qwen has no submission process. A listing in Gemini's gallery also reaches Qwen users.
 
 ## Status
